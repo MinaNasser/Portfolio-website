@@ -41,6 +41,7 @@ function showEmailJSError() {
     formStatus.style.display = "flex";
   }
 }
+
 async function handleFormSubmit(e) {
   e.preventDefault();
   const form = e.target;
