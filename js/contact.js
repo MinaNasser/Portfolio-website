@@ -28,7 +28,6 @@ function initContactForm() {
     input.addEventListener("blur", () => validateField(input));
   });
 }
-
 function showEmailJSError() {
   const formStatus = document.getElementById("formStatus");
   if (formStatus) {
