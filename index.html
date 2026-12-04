@@ -3,12 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mina Nasser | Home</title>
+    <title>Mina Nasser | Full Stack Developer</title>
+
+    <!-- SEO -->
+    <meta
+      name="description"
+      content="Mina Nasser — Full Stack Developer specializing in .NET Core, Angular, Node.js, and cloud-native applications."
+    />
+    <meta name="author" content="Mina Nasser" />
+    <meta property="og:title" content="Mina Nasser | Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Full Stack Developer specializing in .NET Core, Angular, Node.js, and cloud-native applications."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./img/playstore.png" />
+
     <link rel="icon" href="./img/portfolio/favicon.ico" type="image/x-icon" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Icons -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
@@ -17,11 +38,16 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css"
     />
+
+    <!-- AOS -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <!-- Main CSS -->
     <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/index.css" />
   </head>
   <body>
-    <!-- Hero Section - متجاوب بالكامل مع جميع الأجهزة -->
+    <!-- HERO -->
     <section class="hero" id="home">
       <div class="container">
         <div class="hero-container">
@@ -31,11 +57,13 @@
               <hr class="typing-divider" />
               <div class="typing-text" id="typing2"></div>
             </div>
+
             <p class="hero-description" data-i18n="hero_description">
               Full Stack Developer with expertise in .NET Core, Angular,
               Node.js, and MongoDB. Specialized in building scalable
               architectures, microservices, and cloud-native applications.
             </p>
+
             <div class="badge-container">
               <span class="badge"
                 ><i class="fas fa-check-circle"></i>
@@ -64,6 +92,7 @@
                 <span data-i18n="badge_crm">CRM/BI</span></span
               >
             </div>
+
             <div class="hero-buttons">
               <a
                 href="contact.html"
@@ -73,7 +102,11 @@
                 Hire Me Now! <i class="fas fa-arrow-right"></i>
               </a>
               <div class="dropdown-container">
-                <button class="btn btn-primary" id="cvDropdownBtn">
+                <button
+                  class="btn btn-primary"
+                  id="cvDropdownBtn"
+                  type="button"
+                >
                   <i class="fas fa-file-alt"></i>
                   <span data-i18n="hero_cv_btn">My Resumes</span>
                   <i class="fas fa-chevron-down"></i>
@@ -83,6 +116,7 @@
                     href="./Files/Mina_Nasser_Enjilizy_Fullsatck.pdf"
                     class="dropdown-item"
                     target="_blank"
+                    rel="noopener"
                   >
                     <i class="fas fa-code"></i>
                     <span>Full Stack Developer</span>
@@ -92,6 +126,7 @@
                     href="./Files/Mina_Nasser_Enjilizy_Software_Engineer.pdf"
                     class="dropdown-item"
                     target="_blank"
+                    rel="noopener"
                   >
                     <i class="fas fa-laptop-code"></i>
                     <span>Software Engineer</span>
@@ -100,43 +135,83 @@
                 </div>
               </div>
             </div>
+
             <div class="social-links">
-              <a href="https://github.com/MinaNasser" target="_blank"
+              <a
+                href="https://github.com/MinaNasser"
+                target="_blank"
+                rel="noopener"
+                aria-label="GitHub"
                 ><i class="fab fa-github"></i
               ></a>
               <a
                 href="https://www.linkedin.com/in/mina-nasser-al5al/"
                 target="_blank"
+                rel="noopener"
+                aria-label="LinkedIn"
                 ><i class="fab fa-linkedin-in"></i
               ></a>
-              <a href="https://x.com/MinaAl5al" target="_blank"
+              <a
+                href="https://x.com/MinaAl5al"
+                target="_blank"
+                rel="noopener"
+                aria-label="Twitter"
                 ><i class="fab fa-twitter"></i
               ></a>
-              <a href="https://www.youtube.com/@al5al207" target="_blank"
+              <a
+                href="https://www.youtube.com/@al5al207"
+                target="_blank"
+                rel="noopener"
+                aria-label="YouTube"
                 ><i class="fab fa-youtube"></i
               ></a>
-              <a href="https://www.instagram.com/mina_al5al/" target="_blank"
+              <a
+                href="https://www.instagram.com/mina_al5al/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Instagram"
                 ><i class="fab fa-instagram"></i
               ></a>
-              <a href="https://t.me/MinaAl5al" target="_blank"
+              <a
+                href="https://t.me/MinaAl5al"
+                target="_blank"
+                rel="noopener"
+                aria-label="Telegram"
                 ><i class="fab fa-telegram"></i
               ></a>
-              <a href="https://wa.me/201289565248" target="_blank"
+              <a
+                href="https://wa.me/201289565248"
+                target="_blank"
+                rel="noopener"
+                aria-label="WhatsApp"
                 ><i class="fab fa-whatsapp"></i
               ></a>
-              <a href="https://www.facebook.com/MinaAl5al" target="_blank"
+              <a
+                href="https://www.facebook.com/MinaAl5al"
+                target="_blank"
+                rel="noopener"
+                aria-label="Facebook"
                 ><i class="fab fa-facebook-f"></i
               ></a>
               <a
                 href="https://portfolio-website-pearl-five-19.vercel.app/"
                 target="_blank"
+                rel="noopener"
+                aria-label="Portfolio"
                 ><i class="fas fa-briefcase"></i
               ></a>
             </div>
           </div>
+
           <div class="hero-image" data-aos="fade-left">
             <div class="image-wrapper">
-              <img src="img/playstore.png" alt="Mina Nasser" />
+              <img
+                src="img/playstore.png"
+                alt="Mina Nasser"
+                width="600"
+                height="600"
+                fetchpriority="high"
+              />
               <div class="image-glow"></div>
             </div>
             <div class="experience-badge">
@@ -149,141 +224,8 @@
         </div>
       </div>
     </section>
-    <!-- المكونات هتتحمل تلقائياً من main.js (header, footer, buttons) -->
 
-    <!-- Hero Section
-    <section class="hero" id="home">
-      <div class="container">
-        <div class="hero-container">
-          <div class="hero-content" data-aos="fade-right">
-            <div class="typing-container">
-              <div class="typing-text" id="typing1"></div>
-              <hr class="typing-divider" />
-              <div class="typing-text" id="typing2"></div>
-            </div>
-            <p class="hero-description" data-i18n="hero_description">
-              Full Stack Developer with expertise in .NET Core, Angular,
-              Node.js, and MongoDB. Specialized in building scalable
-              architectures, microservices, and cloud-native applications.
-            </p>
-            <div class="badge-container">
-              <span class="badge"
-                ><i class="fas fa-check-circle"></i>
-                <span data-i18n="badge_net">.NET Full Stack</span></span
-              >
-              <span class="badge"
-                ><i class="fas fa-check-circle"></i>
-                <span data-i18n="badge_architect"
-                  >Software Architect</span
-                ></span
-              >
-              <span class="badge"
-                ><i class="fas fa-check-circle"></i>
-                <span data-i18n="badge_microservices">Microservices</span></span
-              >
-              <span class="badge"
-                ><i class="fas fa-check-circle"></i>
-                <span data-i18n="badge_devops">DevOps</span></span
-              >
-              <span class="badge"
-                ><i class="fas fa-check-circle"></i>
-                <span data-i18n="badge_kubernetes">Kubernetes</span></span
-              >
-              <span class="badge"
-                ><i class="fas fa-check-circle"></i>
-                <span data-i18n="badge_crm">CRM/BI</span></span
-              >
-            </div>
-            <div class="hero-buttons">
-              
-              <a
-                href="contact.html"
-                class="btn btn-primary"
-                data-i18n="hero_hire_btn"
-              >
-                Hire Me Now! <i class="fas fa-arrow-right"></i>
-              </a>
-
-              <div class="dropdown-container">
-                <button class="btn btn-primary" id="cvDropdownBtn">
-                  <i class="fas fa-file-alt"></i>
-                  <span data-i18n="hero_cv_btn">My Resumes</span>
-                  <i class="fas fa-chevron-down"></i>
-                </button>
-                <div class="dropdown-menu" id="cvDropdownMenu">
-                  <a
-                    href="./Files/Mina_Nasser_Enjilizy_Fullsatck.pdf"
-                    class="dropdown-item"
-                    target="_blank"
-                  >
-                    <i class="fas fa-code"></i>
-                    <span>Full Stack Developer</span>
-                    <i class="fas fa-download"></i>
-                  </a>
-                  <a
-                    href="./Files/Mina_Nasser_Enjilizy_Software_Engineer.pdf"
-                    class="dropdown-item"
-                    target="_blank"
-                  >
-                    <i class="fas fa-laptop-code"></i>
-                    <span>Software Engineer</span>
-                    <i class="fas fa-download"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="social-links">
-              <a href="https://github.com/MinaNasser" target="_blank"
-                ><i class="fab fa-github"></i
-              ></a>
-              <a
-                href="https://www.linkedin.com/in/mina-nasser-al5al/"
-                target="_blank"
-                ><i class="fab fa-linkedin-in"></i
-              ></a>
-              <a href="https://x.com/MinaAl5al" target="_blank"
-                ><i class="fab fa-twitter"></i
-              ></a>
-              <a href="https://www.youtube.com/@al5al207" target="_blank"
-                ><i class="fab fa-youtube"></i
-              ></a>
-              <a href="https://www.instagram.com/mina_al5al/" target="_blank"
-                ><i class="fab fa-instagram"></i
-              ></a>
-              <a href="https://t.me/MinaAl5al" target="_blank"
-                ><i class="fab fa-telegram"></i
-              ></a>
-              <a href="https://wa.me/201289565248" target="_blank"
-                ><i class="fab fa-whatsapp"></i
-              ></a>
-              <a href="https://www.facebook.com/MinaAl5al" target="_blank"
-                ><i class="fab fa-facebook-f"></i
-              ></a>
-             
-              <a
-                href="https://portfolio-website-pearl-five-19.vercel.app/"
-                target="_blank"
-                ><i class="fas fa-briefcase"></i
-              ></a>
-            </div>
-          </div>
-          <div class="hero-image" data-aos="fade-left">
-            <div class="image-wrapper">
-              <img src="img/playstore.png" alt="Mina Nasser" />
-              <div class="image-glow"></div>
-            </div>
-            <div class="experience-badge">
-              <span class="years">1+</span>
-              <span class="text" data-i18n="hero_experience"
-                >Years Experience</span
-              >
-            </div>
-          </div>
-        </div>
-      </div>
-    </section> -->
-
-    <!-- مختصر عني (Call to Action) -->
+    <!-- ABOUT PREVIEW -->
     <section class="about-preview">
       <div class="container">
         <div class="section-header">
@@ -301,14 +243,14 @@
           Software Architecture.
         </p>
         <div class="text-center">
-          <a href="about.html" class="btn btn-outline" data-i18n="read_more"
-            >Read More <i class="fas fa-arrow-right"></i
-          ></a>
+          <a href="about.html" class="btn btn-outline" data-i18n="read_more">
+            Read More <i class="fas fa-arrow-right"></i>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- آخر 3 مشاريع -->
+    <!-- FEATURED PROJECTS -->
     <section class="portfolio-preview">
       <div class="container">
         <div class="section-header">
@@ -319,13 +261,11 @@
             Featured <span>Projects</span>
           </h2>
         </div>
-        <div class="portfolio-grid" id="featured-projects">
-          <!-- هتتحمل بالـ JavaScript -->
-        </div>
+        <div class="portfolio-grid" id="featured-projects"></div>
         <div class="text-center">
-          <a href="portfolio.html" class="btn btn-primary" data-i18n="view_all"
-            >View All Projects <i class="fas fa-arrow-right"></i
-          ></a>
+          <a href="portfolio.html" class="btn btn-primary" data-i18n="view_all">
+            View All Projects <i class="fas fa-arrow-right"></i>
+          </a>
         </div>
       </div>
     </section>

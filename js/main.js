@@ -67,6 +67,7 @@ function useFallbackComponents() {
           <a href="about.html" data-i18n="nav_about">About</a>
           <a href="services.html" data-i18n="nav_services">Services</a>
           <a href="portfolio.html" data-i18n="nav_portfolio">Portfolio</a>
+          <a href="timeline.html" data-i18n="nav_timeline">Timeline</a>
           <a href="contact.html" data-i18n="nav_contact">Contact</a>
         </div>
         <div class="nav-actions">
@@ -105,6 +106,7 @@ function useFallbackComponents() {
             <a href="about.html" data-i18n="nav_about">About</a>
             <a href="services.html" data-i18n="nav_services">Services</a>
             <a href="portfolio.html" data-i18n="nav_portfolio">Portfolio</a>
+            <a href="timeline.html" data-i18n="nav_timeline">Timeline</a>
             <a href="contact.html" data-i18n="nav_contact">Contact</a>
           </div>
           <div class="footer-social">
@@ -209,6 +211,7 @@ function setActiveNavLink() {
     }
   });
 }
+
 async function loadLanguage(lang) {
   try {
     const response = await fetch(`./lang/${lang}.json`);
@@ -227,10 +230,21 @@ async function loadLanguage(lang) {
     if (window.updateTypingAnimation) {
       window.updateTypingAnimation();
     }
+
+    // ⭐ NEW: إطلاق حدث تغيير اللغة لباقي السكريبتات (زي timeline.js)
+    window.dispatchEvent(
+      new CustomEvent("languageChanged", { detail: { lang } }),
+    );
+
+    // ⭐ NEW: استدعاء مباشر لإعادة رسم Timeline (لو الصفحة فيها timeline)
+    if (window.timelineFunctions && window.timelineFunctions.reRenderTimeline) {
+      window.timelineFunctions.reRenderTimeline();
+    }
   } catch (error) {
     console.error("❌ Failed to load language:", error);
   }
 }
+
 // ==================== تحديث نص اللغة في القائمة المنسدلة ====================
 function updateDropdownLanguageText() {
   document.querySelectorAll(".lang-option").forEach((option) => {
@@ -254,6 +268,7 @@ function updateDropdownLanguageText() {
     );
   });
 }
+
 // ==================== تحديث المحتوى ====================
 function updateContent() {
   document.querySelectorAll("[data-i18n]").forEach((element) => {
@@ -294,6 +309,7 @@ function updateContent() {
     if (translations[key]) element.placeholder = translations[key];
   });
 }
+
 // ==================== تحديث نص الشعار ====================
 function updateLogoText() {
   const logoText = document.querySelector(".logo-text");

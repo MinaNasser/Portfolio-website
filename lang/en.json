@@ -156,9 +156,16 @@
   "technologies_used": "Technologies Used:",
   "related_projects": "Related Projects:",
   "inquire_now": "Inquire Now",
-  "timeline_subtitle_en": "JOURNEY",
-  "timeline_title_en": "Timeline",
-  "timeline_desc_en": "From Present to Past (2026 ← 2018)",
+
+  "timeline_subtitle": "JOURNEY",
+  "timeline_heading": "My Timeline",
+  "timeline_desc": "From Present to Past (2026 ← 2018)",
+  "timeline_load_more": "Load More",
+  "timeline_loading": "Loading...",
+  "timeline_progress": "Your Journey Progress",
+  "timeline_achievements": "Key Achievements",
+  "timeline_current": "Current",
+  "timeline_upcoming": "Upcoming",
 
   "timeline_future_title": "Open for New Opportunities",
   "timeline_future_desc": "B2 English | Looking for Full Stack Roles | Continuous Learning",
@@ -266,5 +273,14 @@
   "timeline_university_achievement_1": "Graduated with Distinction",
   "timeline_university_achievement_2": "GPA: 2.79 (B-)",
   "timeline_university_achievement_3": "Specialized in Software Development",
-  "timeline_university_achievement_4": "Multiple academic projects"
+  "timeline_university_achievement_4": "Multiple academic projects",
+
+  "timeline_nile_title": "Software Engineer - Nile United",
+  "timeline_nile_desc": "Full-time | Hybrid | 6th of October | Modern Software Solutions",
+  "timeline_nile_long": "Working as a Software Engineer at Nile United (Full-time, Hybrid) based in 6th of October. Contributing to building modern, scalable software solutions and collaborating with cross-functional teams to deliver high-quality products.",
+  "timeline_nile_role": "Software Engineer",
+  "timeline_nile_location": "6th of October, Egypt (Hybrid)",
+  "timeline_nile_achievement_1": "Full-time Software Engineer role",
+  "timeline_nile_achievement_2": "Hybrid work environment",
+  "timeline_nile_achievement_3": "Building scalable software solutions"
 }

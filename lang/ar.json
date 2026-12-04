@@ -154,9 +154,16 @@
   "technologies_used": "التقنيات المستخدمة:",
   "related_projects": "مشاريع ذات صلة:",
   "inquire_now": "استفسر الآن",
-  "timeline_subtitle_ar": "رحلة",
-  "timeline_title_ar": "الخط الزمني",
-  "timeline_desc_ar": "من الحاضر إلى الماضي (2026 ← 2018)",
+
+  "timeline_subtitle": "رحلة",
+  "timeline_heading": "الخط الزمني",
+  "timeline_desc": "من الحاضر إلى الماضي (2026 ← 2018)",
+  "timeline_load_more": "تحميل المزيد",
+  "timeline_loading": "جاري التحميل...",
+  "timeline_progress": "تقدمك في الرحلة",
+  "timeline_achievements": "الإنجازات الرئيسية",
+  "timeline_current": "حالي",
+  "timeline_upcoming": "قادم",
 
   "timeline_future_title": "مستقبلي - فرص جديدة",
   "timeline_future_desc": "لغة إنجليزية B2 | أبحث عن فرص Full Stack | تعلم مستمر",
@@ -264,5 +271,14 @@
   "timeline_university_achievement_1": "تخرج مع مرتبة الشرف",
   "timeline_university_achievement_2": "المعدل: 2.79 (B-)",
   "timeline_university_achievement_3": "تخصص في تطوير البرمجيات",
-  "timeline_university_achievement_4": "مشاريع أكاديمية متعددة"
+  "timeline_university_achievement_4": "مشاريع أكاديمية متعددة",
+
+  "timeline_nile_title": "مهندس برمجيات - Nile United",
+  "timeline_nile_desc": "دوام كامل | هايبرد | 6 أكتوبر | حلول برمجية حديثة",
+  "timeline_nile_long": "أعمل مهندس برمجيات في شركة Nile United (دوام كامل، هايبرد) في مدينة 6 أكتوبر. أساهم في بناء حلول برمجية حديثة وقابلة للتوسع، وأتعاون مع فرق متعددة التخصصات لتقديم منتجات عالية الجودة.",
+  "timeline_nile_role": "مهندس برمجيات",
+  "timeline_nile_location": "6 أكتوبر، مصر (هايبرد)",
+  "timeline_nile_achievement_1": "وظيفة مهندس برمجيات بدوام كامل",
+  "timeline_nile_achievement_2": "بيئة عمل هايبرد",
+  "timeline_nile_achievement_3": "بناء حلول برمجية قابلة للتوسع"
 }

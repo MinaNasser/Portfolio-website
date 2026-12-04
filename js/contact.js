@@ -1,9 +1,33 @@
-// ==================== CONTACT.JS ====================
+// ==================== CONTACT.JS — HIGH PERFORMANCE ====================
+
 document.addEventListener("DOMContentLoaded", function () {
   initContactForm();
+  initCardSpotlight();
 });
 
-// ==================== CONTACT FORM WITH EMAILJS ====================
+// ==================== SPOTLIGHT ====================
+function initCardSpotlight() {
+  const cards = document.querySelectorAll(".contact-info-card");
+  if (!cards.length) return;
+
+  const isTouch = window.matchMedia("(hover: none)").matches;
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  if (isTouch || reduceMotion) return;
+
+  cards.forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty("--mx", `${(x / rect.width) * 100}%`);
+      card.style.setProperty("--my", `${(y / rect.height) * 100}%`);
+    });
+  });
+}
+
+// ==================== CONTACT FORM ====================
 function initContactForm() {
   const contactForm = document.getElementById("contactForm");
   if (!contactForm) return;
@@ -23,28 +47,35 @@ function initContactForm() {
   }
 
   contactForm.addEventListener("submit", handleFormSubmit);
+
   contactForm.querySelectorAll("input, textarea").forEach((input) => {
-    input.addEventListener("input", () => validateField(input));
     input.addEventListener("blur", () => validateField(input));
   });
 }
+
 function showEmailJSError() {
   const formStatus = document.getElementById("formStatus");
-  if (formStatus) {
-    formStatus.innerHTML = `
-      <i class="fas fa-exclamation-triangle"></i>
-      ${translations["form_error_service"] || "Email service not loaded. Please refresh the page or contact me directly at"} 
-      <a href="mailto:minanasser82018@gmail.com">minanasser82018@gmail.com</a>
-    `;
-    formStatus.className = "form-status error";
-    formStatus.style.display = "flex";
-  }
+  if (!formStatus) return;
+  const msg =
+    (window.translations && window.translations["form_error_service"]) ||
+    "Email service not loaded. Please contact me directly at";
+  formStatus.innerHTML = `
+    <i class="fas fa-exclamation-triangle"></i>
+    ${msg}
+    <a href="mailto:minanasser82018@gmail.com">minanasser82018@gmail.com</a>
+  `;
+  formStatus.className = "form-status error";
+  formStatus.style.display = "flex";
 }
+
 async function handleFormSubmit(e) {
   e.preventDefault();
   const form = e.target;
   const submitBtn = form.querySelector('button[type="submit"]');
   const formStatus = document.getElementById("formStatus");
+
+  const translations = window.translations || {};
+
   if (!validateForm(form)) {
     showFormStatus(
       formStatus,
@@ -54,6 +85,7 @@ async function handleFormSubmit(e) {
     );
     return;
   }
+
   const formData = {
     name: document.getElementById("name")?.value.trim() || "",
     email: document.getElementById("email")?.value.trim() || "",
@@ -62,6 +94,7 @@ async function handleFormSubmit(e) {
     time: getCurrentTime(),
     date: getCurrentDate(),
   };
+
   if (!isValidEmail(formData.email)) {
     showFormStatus(
       formStatus,
@@ -71,15 +104,15 @@ async function handleFormSubmit(e) {
     );
     return;
   }
+
   submitBtn.classList.add("loading");
   submitBtn.disabled = true;
   formStatus.style.display = "none";
+
   try {
     const SERVICE_ID = "service_dchjwzn";
     const TEMPLATE_ID = "template_om5mtdp";
-    if (typeof emailjs === "undefined") {
-      throw new Error("EmailJS not loaded");
-    }
+
     const response = await emailjs.send(SERVICE_ID, TEMPLATE_ID, {
       name: formData.name,
       email: formData.email,
@@ -90,16 +123,18 @@ async function handleFormSubmit(e) {
       to_email: "minanasser82018@gmail.com",
     });
 
-    // console.log("✅ EmailJS Response:", response);
-    // console.log("✅ Email sent successfully!");
     if (response && response.status === 200) {
       showFormStatus(
         formStatus,
-        translations["form_success"] ||
-          "✅ Message sent successfully! I'll get back to you soon.",
+        translations["form_success"] || "✅ Message sent successfully!",
         "success",
       );
       form.reset();
+
+      // شيل classes valid/error
+      form.querySelectorAll("input, textarea").forEach((i) => {
+        i.classList.remove("valid", "error");
+      });
     } else {
       throw new Error("Failed to send email");
     }
@@ -122,14 +157,10 @@ function showFormStatus(element, message, type) {
   element.className = `form-status ${type}`;
   element.innerHTML = message;
   element.style.display = "flex";
-  element.style.alignItems = "center";
-  element.style.justifyContent = "center";
-  element.style.gap = "8px";
-  element.style.padding = "12px";
-  element.style.borderRadius = "8px";
-  element.style.marginBottom = "15px";
-  element.style.fontSize = "14px";
-  setTimeout(() => (element.style.display = "none"), 7000);
+
+  setTimeout(() => {
+    element.style.display = "none";
+  }, 7000);
 }
 
 function isValidEmail(email) {
@@ -151,6 +182,8 @@ function validateField(field) {
   let isValid = true;
   removeFieldError(field);
 
+  const translations = window.translations || {};
+
   if (!value) {
     isValid = false;
     showFieldError(
@@ -166,7 +199,7 @@ function validateField(field) {
   }
 
   field.classList.toggle("error", !isValid);
-  field.classList.toggle("valid", isValid);
+  field.classList.toggle("valid", isValid && value.length > 0);
   return isValid;
 }
 
@@ -176,10 +209,6 @@ function showFieldError(field, message) {
   const error = document.createElement("span");
   error.className = "field-error";
   error.textContent = message;
-  error.style.cssText = `
-    position: absolute; bottom: -22px; left: 0; font-size: 0.75rem;
-    color: #ef4444; animation: slideIn 0.3s ease; z-index: 1;
-  `;
   formGroup.appendChild(error);
 }
 
@@ -193,22 +222,20 @@ function removeFieldError(field) {
 
 function getCurrentTime() {
   const now = new Date();
-  const options = {
+  return now.toLocaleTimeString("en-US", {
     timeZone: "Africa/Cairo",
     hour: "2-digit",
     minute: "2-digit",
     hour12: true,
-  };
-  return now.toLocaleTimeString("en-US", options);
+  });
 }
 
 function getCurrentDate() {
   const now = new Date();
-  const options = {
+  return now.toLocaleDateString("en-US", {
     timeZone: "Africa/Cairo",
     year: "numeric",
     month: "long",
     day: "numeric",
-  };
-  return now.toLocaleDateString("en-US", options);
+  });
 }

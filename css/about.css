@@ -1,0 +1,778 @@
+/* ============================================================
+   ABOUT.CSS — About page only (advanced edition)
+   ============================================================
+   Sections:
+   1. About section atmosphere
+   2. Info cards (3D tilt + spotlight)
+   3. Stats (animated counters + shimmer)
+   4. Skills preview (stagger tags)
+   5. Patterns preview (conic gradient)
+   6. CTA button (ripple)
+   7. Keyframes
+   8. Responsive
+   9. Reduced motion
+   ============================================================ */
+
+/* ============ 1. ABOUT SECTION — ATMOSPHERE ============ */
+.about {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.about::before {
+  content: "";
+  position: absolute;
+  width: 900px;
+  height: 900px;
+  background: radial-gradient(
+    circle,
+    rgba(46, 159, 84, 0.08) 0%,
+    transparent 70%
+  );
+  top: -450px;
+  right: -450px;
+  border-radius: 50%;
+  animation: orbFloat 16s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.about::after {
+  content: "";
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(
+    circle,
+    rgba(76, 207, 108, 0.06) 0%,
+    transparent 70%
+  );
+  bottom: -350px;
+  left: -350px;
+  border-radius: 50%;
+  animation: orbFloat 12s ease-in-out infinite reverse;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.about .container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(46, 159, 84, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 159, 84, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(circle at 50% 30%, black 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 30%,
+    black 20%,
+    transparent 70%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+.about .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============ 2. INFO CARDS ============ */
+.info-card {
+  background: var(--bg-card-gradient);
+  padding: 1.5rem;
+  border-radius: 18px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+  transform-style: preserve-3d;
+  perspective: 800px;
+}
+
+.info-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.info-card:hover::before {
+  transform: scaleX(1);
+}
+
+[dir="rtl"] .info-card::before {
+  transform-origin: right;
+}
+
+.info-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    500px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(46, 159, 84, 0.12),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.info-card:hover::after {
+  opacity: 1;
+}
+
+.info-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.info-card i {
+  font-size: 2.4rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  display: inline-block;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.info-card:hover i {
+  transform: scale(1.2) rotate(-8deg) translateZ(20px);
+}
+
+.info-card h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 0.6rem;
+}
+
+.info-card p {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-primary);
+  word-break: break-word;
+  flex-grow: 1;
+  margin-top: 0.3rem;
+  line-height: 1.5;
+}
+
+.info-card:hover {
+  box-shadow:
+    0 20px 40px -15px rgba(46, 159, 84, 0.25),
+    0 0 0 1px var(--primary-light);
+  border-color: var(--primary-light);
+  transform: translateY(-6px) scale(1.02);
+}
+
+[data-theme="dark"] .info-card:hover {
+  box-shadow:
+    0 20px 40px -15px rgba(76, 207, 108, 0.35),
+    0 0 0 1px rgba(76, 207, 108, 0.5);
+}
+
+/* ============ 3. STATS ============ */
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+  padding: 2.5rem 1.5rem;
+  border-radius: 24px;
+  background: linear-gradient(
+    135deg,
+    rgba(46, 159, 84, 0.04) 0%,
+    rgba(46, 159, 84, 0.01) 50%,
+    rgba(46, 159, 84, 0.04) 100%
+  );
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.stats-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(46, 159, 84, 0.05),
+    transparent
+  );
+  animation: shimmer 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.stat-item {
+  text-align: center;
+  position: relative;
+}
+
+.stat-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: -1rem;
+  top: 20%;
+  height: 60%;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--border-color),
+    transparent
+  );
+}
+
+[dir="rtl"] .stat-item:not(:last-child)::after {
+  right: auto;
+  left: -1rem;
+}
+
+.stat-number {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.stat-label {
+  color: var(--text-secondary);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+/* ============ 4. SKILLS PREVIEW ============ */
+.skills-preview {
+  position: relative;
+  padding-top: 2rem;
+  margin-top: 4rem;
+}
+
+.skills-preview h3,
+.patterns-preview h3 {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  color: var(--primary);
+  font-size: 1.6rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  letter-spacing: -0.02em;
+  position: relative;
+}
+
+.skills-preview h3::after,
+.patterns-preview h3::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: var(--gradient);
+  border-radius: 3px;
+}
+
+.skills-preview h3 i,
+.patterns-preview h3 i {
+  font-size: 1.5rem;
+  animation: iconPulse 2.5s ease-in-out infinite;
+}
+
+.patterns-preview h3 i {
+  animation-delay: 0.3s;
+}
+
+.skills-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.skill-summary-card {
+  background: var(--bg-card);
+  padding: 2rem;
+  border-radius: 18px;
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.skill-summary-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 0%,
+    rgba(46, 159, 84, 0.06) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.skill-summary-card:hover::before {
+  opacity: 1;
+}
+
+.skill-summary-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -15px rgba(46, 159, 84, 0.2);
+  border-color: var(--primary-light);
+}
+
+.skill-summary-card i {
+  font-size: 2.2rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  display: inline-block;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.skill-summary-card:hover i {
+  transform: scale(1.2) translateY(-3px);
+}
+
+.skill-summary-card h4 {
+  color: var(--text-primary);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.skill-tags-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.skill-tag {
+  padding: 0.45rem 0.9rem;
+  background: rgba(46, 159, 84, 0.1);
+  color: var(--primary);
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid var(--border-accent);
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease;
+  display: inline-block;
+  letter-spacing: 0.2px;
+}
+
+.skill-tag:hover {
+  background: var(--gradient);
+  color: white;
+  transform: translateY(-3px) scale(1.05);
+  border-color: transparent;
+  box-shadow: 0 6px 15px rgba(46, 159, 84, 0.3);
+}
+
+.skill-summary-card .skill-tag {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: tagEnter 0.4s ease forwards;
+}
+
+.skill-summary-card .skill-tag:nth-child(1) {
+  animation-delay: 0.05s;
+}
+.skill-summary-card .skill-tag:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.skill-summary-card .skill-tag:nth-child(3) {
+  animation-delay: 0.15s;
+}
+.skill-summary-card .skill-tag:nth-child(4) {
+  animation-delay: 0.2s;
+}
+.skill-summary-card .skill-tag:nth-child(5) {
+  animation-delay: 0.25s;
+}
+
+/* ============ 5. PATTERNS PREVIEW ============ */
+.patterns-preview {
+  position: relative;
+  padding-top: 2rem;
+  margin-top: 3rem;
+}
+
+.patterns-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.pattern-summary-card {
+  background: var(--bg-card);
+  padding: 2rem 1.5rem;
+  border-radius: 18px;
+  border: 1px solid var(--border-color);
+  text-align: center;
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.pattern-summary-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(46, 159, 84, 0.08) 90deg,
+    transparent 180deg,
+    rgba(46, 159, 84, 0.08) 270deg,
+    transparent 360deg
+  );
+  opacity: 0;
+  animation: rotate 8s linear infinite;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.pattern-summary-card:hover::before {
+  opacity: 1;
+}
+
+.pattern-summary-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: var(--gradient);
+  transition:
+    width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pattern-summary-card:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+.pattern-summary-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.pattern-summary-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 20px 40px -15px rgba(46, 159, 84, 0.25);
+  border-color: var(--primary-light);
+}
+
+.pattern-summary-card i {
+  font-size: 2.4rem;
+  color: var(--primary);
+  margin-bottom: 0.75rem;
+  display: inline-block;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pattern-summary-card:hover i {
+  transform: rotate(15deg) scale(1.2);
+}
+
+.pattern-summary-card h4 {
+  color: var(--text-primary);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.01em;
+}
+
+.pattern-summary-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+/* ============ 6. CTA BUTTON ============ */
+.about .btn-primary {
+  position: relative;
+  overflow: hidden;
+  padding: 1rem 2.4rem;
+  font-size: 1.05rem;
+}
+
+.about .btn-primary::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.6s ease,
+    height 0.6s ease;
+}
+
+.about .btn-primary:hover::before {
+  width: 400px;
+  height: 400px;
+}
+
+/* ============ 7. KEYFRAMES ============ */
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: scale(1) translate(0, 0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.2) translate(-40px, 40px);
+    opacity: 1;
+  }
+}
+
+@keyframes iconPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tagEnter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============ 8. RESPONSIVE ============ */
+@media (max-width: 992px) {
+  .skills-preview-grid,
+  .patterns-preview-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-item:not(:last-child)::after {
+    display: none;
+  }
+
+  .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .about::before {
+    width: 700px;
+    height: 700px;
+    top: -350px;
+    right: -350px;
+  }
+
+  .about::after {
+    width: 500px;
+    height: 500px;
+    bottom: -250px;
+    left: -250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .skills-preview h3,
+  .patterns-preview h3 {
+    font-size: 1.35rem;
+  }
+
+  .stat-number {
+    font-size: 2.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+  }
+
+  .info-card {
+    perspective: none;
+    transform-style: flat;
+  }
+
+  .info-card:hover {
+    transform: translateY(-6px);
+  }
+
+  .info-card:hover i {
+    transform: scale(1.15);
+  }
+
+  .info-card::after {
+    display: none;
+  }
+
+  .pattern-summary-card::before {
+    animation: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .skills-preview-grid,
+  .patterns-preview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-container {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 2rem 1rem;
+  }
+
+  .stat-item {
+    padding: 0.5rem 0;
+  }
+
+  .stat-item:not(:last-child) {
+    border-bottom: 1px dashed var(--border-light);
+    padding-bottom: 1.25rem;
+  }
+
+  .stat-number {
+    font-size: 2.2rem;
+  }
+
+  .info-card {
+    padding: 1.2rem;
+    min-height: 160px;
+  }
+
+  .info-card i {
+    font-size: 1.8rem;
+  }
+
+  .info-card h4 {
+    font-size: 0.85rem;
+  }
+
+  .info-card p {
+    font-size: 0.9rem;
+  }
+
+  .skills-preview h3,
+  .patterns-preview h3 {
+    font-size: 1.2rem;
+  }
+
+  .skills-preview h3::after,
+  .patterns-preview h3::after {
+    width: 40px;
+  }
+
+  .skill-summary-card {
+    padding: 1.5rem;
+  }
+
+  .pattern-summary-card {
+    padding: 1.5rem 1rem;
+  }
+}
+
+/* ============ 9. REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce) {
+  .about::before,
+  .about::after,
+  .stats-container::before,
+  .skills-preview h3 i,
+  .patterns-preview h3 i,
+  .pattern-summary-card::before,
+  .skill-summary-card .skill-tag {
+    animation: none !important;
+  }
+
+  .info-card,
+  .skill-summary-card,
+  .pattern-summary-card,
+  .skill-tag {
+    transition: none !important;
+  }
+
+  .info-card:hover,
+  .skill-summary-card:hover,
+  .pattern-summary-card:hover {
+    transform: none;
+  }
+
+  .skill-summary-card .skill-tag {
+    opacity: 1;
+    transform: none;
+  }
+}

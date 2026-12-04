@@ -4,7 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mina Nasser | About</title>
+    <meta
+      name="description"
+      content="About Mina Nasser — Full Stack Developer specializing in .NET Core, Angular, and software architecture."
+    />
     <link rel="icon" href="./img/portfolio/favicon.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
@@ -19,9 +25,9 @@
     />
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
     <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/about.css" />
   </head>
   <body>
-    <!-- About Section كاملة -->
     <section class="about" id="about" style="padding-top: 150px">
       <div class="container">
         <div class="section-header" data-aos="fade-up">
@@ -32,6 +38,7 @@
             Full Stack Developer & <span>Software Architect</span>
           </h2>
         </div>
+
         <div class="about-content">
           <div class="about-text" data-aos="fade-right">
             <p class="about-description" data-i18n="about_description">
@@ -41,65 +48,56 @@
               Development and Software Architecture.
             </p>
 
-            <!-- Info Cards (9 بطاقات كاملة) -->
+            <!-- INFO CARDS -->
             <div class="info-grid">
-              <!-- Name -->
               <div class="info-card">
                 <i class="fas fa-user"></i>
                 <h4 data-i18n="info_name">Name</h4>
                 <p data-i18n="info_name_value">Mina Nasser Enjilizy</p>
               </div>
 
-              <!-- Phone -->
               <div class="info-card">
                 <i class="fas fa-phone"></i>
                 <h4 data-i18n="info_phone">Phone</h4>
                 <p>+201289565248</p>
               </div>
 
-              <!-- Email -->
               <div class="info-card">
                 <i class="fas fa-envelope"></i>
                 <h4 data-i18n="info_email">Email</h4>
                 <p>minanasser82018@gmail.com</p>
               </div>
 
-              <!-- Location -->
               <div class="info-card">
                 <i class="fas fa-map-marker-alt"></i>
                 <h4 data-i18n="info_location">Location</h4>
                 <p data-i18n="info_value_location">Egypt, Cairo/Qena</p>
               </div>
 
-              <!-- Birth Date -->
               <div class="info-card">
                 <i class="fas fa-calendar"></i>
                 <h4 data-i18n="info_birth">Birth Date</h4>
                 <p data-i18n="info_value_birth">July 20, 2000</p>
               </div>
 
-              <!-- Education -->
               <div class="info-card">
                 <i class="fas fa-graduation-cap"></i>
                 <h4 data-i18n="info_education">Education</h4>
                 <p data-i18n="info_value_education">ITI Graduate | CS Degree</p>
               </div>
 
-              <!-- Age -->
               <div class="info-card">
                 <i class="fas fa-calendar-alt"></i>
                 <h4 data-i18n="info_age">Age</h4>
                 <p id="age-display">26 years old</p>
               </div>
 
-              <!-- Marital Status -->
               <div class="info-card">
                 <i class="fas fa-heart"></i>
                 <h4 data-i18n="info_status">Marital Status</h4>
                 <p data-i18n="info_value_status">Single</p>
               </div>
 
-              <!-- Military Status -->
               <div class="info-card">
                 <i class="fas fa-shield-alt"></i>
                 <h4 data-i18n="info_military">Military Status</h4>
@@ -107,7 +105,7 @@
               </div>
             </div>
 
-            <!-- Stats (4 أرقام) -->
+            <!-- STATS -->
             <div class="stats-container">
               <div class="stat-item">
                 <div class="stat-number">20+</div>
@@ -135,53 +133,18 @@
               </div>
             </div>
 
-            <!-- ✅ ملخص المهارات (3 Categories فقط) -->
-            <div class="skills-preview" style="margin-top: 4rem">
-              <h3
-                style="
-                  text-align: center;
-                  margin-bottom: 2rem;
-                  color: var(--primary);
-                "
-              >
-                <i class="fas fa-code"></i> Core Technologies
+            <!-- SKILLS PREVIEW -->
+            <div class="skills-preview">
+              <h3>
+                <i class="fas fa-code"></i>
+                <span data-i18n="skills_preview_title">Core Technologies</span>
               </h3>
 
-              <div
-                class="skills-preview-grid"
-                style="
-                  display: grid;
-                  grid-template-columns: repeat(3, 1fr);
-                  gap: 1.5rem;
-                "
-              >
-                <!-- Frontend Summary -->
-                <div
-                  class="skill-summary-card"
-                  style="
-                    background: var(--card-bg);
-                    padding: 1.5rem;
-                    border-radius: 15px;
-                    border: 1px solid var(--border-color);
-                  "
-                >
-                  <i
-                    class="fas fa-code"
-                    style="
-                      font-size: 2rem;
-                      color: var(--primary);
-                      margin-bottom: 1rem;
-                    "
-                  ></i>
+              <div class="skills-preview-grid">
+                <div class="skill-summary-card">
+                  <i class="fas fa-code"></i>
                   <h4 data-i18n="skills_frontend">Frontend</h4>
-                  <div
-                    style="
-                      display: flex;
-                      flex-wrap: wrap;
-                      gap: 0.5rem;
-                      margin-top: 1rem;
-                    "
-                  >
+                  <div class="skill-tags-wrapper">
                     <span class="skill-tag">HTML5</span>
                     <span class="skill-tag">CSS3</span>
                     <span class="skill-tag">JavaScript</span>
@@ -190,33 +153,10 @@
                   </div>
                 </div>
 
-                <!-- Backend Summary -->
-                <div
-                  class="skill-summary-card"
-                  style="
-                    background: var(--card-bg);
-                    padding: 1.5rem;
-                    border-radius: 15px;
-                    border: 1px solid var(--border-color);
-                  "
-                >
-                  <i
-                    class="fas fa-server"
-                    style="
-                      font-size: 2rem;
-                      color: var(--primary);
-                      margin-bottom: 1rem;
-                    "
-                  ></i>
+                <div class="skill-summary-card">
+                  <i class="fas fa-server"></i>
                   <h4 data-i18n="skills_backend">Backend</h4>
-                  <div
-                    style="
-                      display: flex;
-                      flex-wrap: wrap;
-                      gap: 0.5rem;
-                      margin-top: 1rem;
-                    "
-                  >
+                  <div class="skill-tags-wrapper">
                     <span class="skill-tag">.NET Core</span>
                     <span class="skill-tag">C#</span>
                     <span class="skill-tag">Node.js</span>
@@ -225,33 +165,10 @@
                   </div>
                 </div>
 
-                <!-- DevOps Summary -->
-                <div
-                  class="skill-summary-card"
-                  style="
-                    background: var(--card-bg);
-                    padding: 1.5rem;
-                    border-radius: 15px;
-                    border: 1px solid var(--border-color);
-                  "
-                >
-                  <i
-                    class="fas fa-cloud"
-                    style="
-                      font-size: 2rem;
-                      color: var(--primary);
-                      margin-bottom: 1rem;
-                    "
-                  ></i>
+                <div class="skill-summary-card">
+                  <i class="fas fa-cloud"></i>
                   <h4 data-i18n="skills_devops">DevOps & Cloud</h4>
-                  <div
-                    style="
-                      display: flex;
-                      flex-wrap: wrap;
-                      gap: 0.5rem;
-                      margin-top: 1rem;
-                    "
-                  >
+                  <div class="skill-tags-wrapper">
                     <span class="skill-tag">Docker</span>
                     <span class="skill-tag">Kubernetes</span>
                     <span class="skill-tag">AWS</span>
@@ -262,101 +179,35 @@
               </div>
             </div>
 
-            <!-- ✅ ملخص أنماط التصميم (تصنيفات فقط) -->
-            <div class="patterns-preview" style="margin-top: 3rem">
-              <h3
-                style="
-                  text-align: center;
-                  margin-bottom: 2rem;
-                  color: var(--primary);
-                "
-              >
-                <i class="fas fa-cube"></i> Design Patterns
+            <!-- PATTERNS PREVIEW -->
+            <div class="patterns-preview">
+              <h3>
+                <i class="fas fa-cube"></i>
+                <span data-i18n="patterns_preview_title">Design Patterns</span>
               </h3>
 
-              <div
-                class="patterns-preview-grid"
-                style="
-                  display: grid;
-                  grid-template-columns: repeat(3, 1fr);
-                  gap: 1.5rem;
-                "
-              >
-                <div
-                  class="pattern-summary-card"
-                  style="
-                    background: var(--card-bg);
-                    padding: 1.5rem;
-                    border-radius: 15px;
-                    border: 1px solid var(--border-color);
-                    text-align: center;
-                  "
-                >
-                  <i
-                    class="fas fa-cube"
-                    style="
-                      font-size: 2rem;
-                      color: var(--primary);
-                      margin-bottom: 0.5rem;
-                    "
-                  ></i>
+              <div class="patterns-preview-grid">
+                <div class="pattern-summary-card">
+                  <i class="fas fa-cube"></i>
                   <h4 data-i18n="patterns_creational">Creational</h4>
-                  <p style="font-size: 0.9rem; color: var(--text-secondary)">
-                    5 Patterns
-                  </p>
+                  <p data-i18n="patterns_count_creational">5 Patterns</p>
                 </div>
 
-                <div
-                  class="pattern-summary-card"
-                  style="
-                    background: var(--card-bg);
-                    padding: 1.5rem;
-                    border-radius: 15px;
-                    border: 1px solid var(--border-color);
-                    text-align: center;
-                  "
-                >
-                  <i
-                    class="fas fa-puzzle-piece"
-                    style="
-                      font-size: 2rem;
-                      color: var(--primary);
-                      margin-bottom: 0.5rem;
-                    "
-                  ></i>
+                <div class="pattern-summary-card">
+                  <i class="fas fa-puzzle-piece"></i>
                   <h4 data-i18n="patterns_structural">Structural</h4>
-                  <p style="font-size: 0.9rem; color: var(--text-secondary)">
-                    7 Patterns
-                  </p>
+                  <p data-i18n="patterns_count_structural">7 Patterns</p>
                 </div>
 
-                <div
-                  class="pattern-summary-card"
-                  style="
-                    background: var(--card-bg);
-                    padding: 1.5rem;
-                    border-radius: 15px;
-                    border: 1px solid var(--border-color);
-                    text-align: center;
-                  "
-                >
-                  <i
-                    class="fas fa-code-branch"
-                    style="
-                      font-size: 2rem;
-                      color: var(--primary);
-                      margin-bottom: 0.5rem;
-                    "
-                  ></i>
+                <div class="pattern-summary-card">
+                  <i class="fas fa-code-branch"></i>
                   <h4 data-i18n="patterns_behavioral">Behavioral</h4>
-                  <p style="font-size: 0.9rem; color: var(--text-secondary)">
-                    11 Patterns
-                  </p>
+                  <p data-i18n="patterns_count_behavioral">11 Patterns</p>
                 </div>
               </div>
             </div>
 
-            <!-- ✅ زر "View All Skills & Patterns" -->
+            <!-- CTA BUTTON -->
             <div class="text-center" style="margin-top: 3rem">
               <a href="skills.html" class="btn btn-primary">
                 <span data-i18n="view_all_skills"
@@ -370,7 +221,6 @@
       </div>
     </section>
 
-    <!-- Scripts -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="./js/main.js"></script>
     <script src="./js/about.js"></script>

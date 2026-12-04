@@ -1,0 +1,827 @@
+/* ============================================================
+   TIMELINE.CSS — "Living Timeline" Design System
+   ============================================================ */
+
+/* ==================== متغيرات الألوان ==================== */
+:root {
+  --tl-nile-1: #0ea5e9;
+  --tl-nile-2: #06b6d4;
+  --tl-medical-1: #f43f5e;
+  --tl-medical-2: #e11d48;
+  --tl-saudi-1: #22c55e;
+  --tl-saudi-2: #16a34a;
+  --tl-event-1: #a855f7;
+  --tl-event-2: #9333ea;
+  --tl-pointpay-1: #f59e0b;
+  --tl-pointpay-2: #d97706;
+  --tl-iti-1: #8b5cf6;
+  --tl-iti-2: #7c3aed;
+  --tl-study-1: #06b6d4;
+  --tl-study-2: #0891b2;
+  --tl-military-1: #64748b;
+  --tl-military-2: #475569;
+  --tl-personal-1: #10b981;
+  --tl-personal-2: #059669;
+  --tl-hiero-1: #f97316;
+  --tl-hiero-2: #ea580c;
+  --tl-university-1: #eab308;
+  --tl-university-2: #ca8a04;
+
+  --tl-bg: #ffffff;
+  --tl-bg-alt: #fafafa;
+  --tl-text: #1a1a2e;
+  --tl-text-soft: #4a5568;
+  --tl-text-mute: #718096;
+  --tl-border: #e5e7eb;
+  --tl-line-track: #e5e7eb;
+}
+
+[data-theme="dark"] {
+  --tl-bg: #142521;
+  --tl-bg-alt: #10201c;
+  --tl-text: #ecfdf5;
+  --tl-text-soft: #bef5d5;
+  --tl-text-mute: #6b7280;
+  --tl-border: #1e4035;
+  --tl-line-track: #1e4035;
+}
+
+/* ==================== الحاوية ==================== */
+.timeline-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  position: relative;
+}
+
+/* ==================== الخط الجانبي ==================== */
+.timeline-arrow-container {
+  position: relative;
+  margin-left: 30px;
+  margin-right: auto;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+}
+
+html[dir="rtl"] .timeline-arrow-container {
+  margin-right: 30px;
+  margin-left: auto;
+}
+
+.timeline-arrow-line {
+  position: absolute;
+  left: 15px;
+  top: 0;
+  width: 6px;
+  border-radius: 4px;
+  z-index: 1;
+  transition: height 0.3s ease;
+  background: linear-gradient(
+    180deg,
+    var(--tl-nile-1) 0%,
+    var(--tl-medical-1) 20%,
+    var(--tl-saudi-1) 40%,
+    var(--tl-event-1) 55%,
+    var(--tl-iti-1) 70%,
+    var(--tl-military-1) 85%,
+    var(--tl-university-1) 100%
+  );
+  box-shadow: 0 0 12px rgba(14, 165, 233, 0.35);
+}
+
+html[dir="rtl"] .timeline-arrow-line {
+  left: auto;
+  right: 15px;
+}
+
+.timeline-arrow-head {
+  position: absolute;
+  left: 5px;
+  bottom: -10px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 10;
+  background: var(--tl-bg);
+  color: var(--tl-nile-1);
+  font-size: 1.4rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 0 5px rgba(14, 165, 233, 0.4));
+}
+
+html[dir="rtl"] .timeline-arrow-head {
+  left: auto;
+  right: 5px;
+}
+
+.timeline-arrow-head::before {
+  content: "▼";
+  display: block;
+  font-size: 1rem;
+  animation: tlArrowBounce 2s ease-in-out infinite;
+}
+
+.timeline-arrow-head:hover {
+  transform: scale(1.15);
+  background: var(--tl-nile-1);
+  color: white;
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.6);
+}
+
+@keyframes tlArrowBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.timeline-arrow-line.reached-end {
+  filter: brightness(1.3);
+}
+
+.timeline-arrow-head.reached-end {
+  color: var(--tl-nile-2);
+  animation: tlPulseEnd 1s infinite;
+}
+
+@keyframes tlPulseEnd {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+/* ==================== الـ Wrapper ==================== */
+.timeline-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ==================== العنصر ==================== */
+.timeline-item {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  margin-bottom: 2rem;
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.timeline-item.timeline-hidden {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.timeline-item.timeline-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+html[dir="rtl"] .timeline-item.timeline-hidden {
+  transform: translateX(30px);
+}
+
+/* ==================== الأيقونة ==================== */
+.timeline-icon {
+  position: relative;
+  cursor: pointer;
+  z-index: 2;
+  width: 65px;
+  height: 65px;
+  min-width: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  color: white;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  margin-top: 0.5rem;
+}
+
+.timeline-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  z-index: -1;
+  opacity: 0;
+  transform: scale(1);
+  transition: all 0.4s ease;
+}
+
+.timeline-icon:hover::after {
+  opacity: 0.3;
+  transform: scale(1.3);
+}
+
+/* ألوان حسب النوع */
+.timeline-icon.nile {
+  background: linear-gradient(135deg, var(--tl-nile-1), var(--tl-nile-2));
+  box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.5);
+  animation: tlNilePulse 2.5s ease-in-out infinite;
+}
+
+@keyframes tlNilePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.5);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(14, 165, 233, 0);
+    transform: scale(1.05);
+  }
+}
+
+.timeline-icon.medical {
+  background: linear-gradient(135deg, var(--tl-medical-1), var(--tl-medical-2));
+}
+.timeline-icon.saudi {
+  background: linear-gradient(135deg, var(--tl-saudi-1), var(--tl-saudi-2));
+}
+.timeline-icon.event {
+  background: linear-gradient(135deg, var(--tl-event-1), var(--tl-event-2));
+}
+.timeline-icon.pointpay {
+  background: linear-gradient(
+    135deg,
+    var(--tl-pointpay-1),
+    var(--tl-pointpay-2)
+  );
+}
+.timeline-icon.iti {
+  background: linear-gradient(135deg, var(--tl-iti-1), var(--tl-iti-2));
+}
+.timeline-icon.study {
+  background: linear-gradient(135deg, var(--tl-study-1), var(--tl-study-2));
+}
+.timeline-icon.military {
+  background: linear-gradient(
+    135deg,
+    var(--tl-military-1),
+    var(--tl-military-2)
+  );
+}
+.timeline-icon.personal {
+  background: linear-gradient(
+    135deg,
+    var(--tl-personal-1),
+    var(--tl-personal-2)
+  );
+}
+.timeline-icon.hiero {
+  background: linear-gradient(135deg, var(--tl-hiero-1), var(--tl-hiero-2));
+}
+.timeline-icon.university {
+  background: linear-gradient(
+    135deg,
+    var(--tl-university-1),
+    var(--tl-university-2)
+  );
+}
+
+/* ==================== الكارد ==================== */
+.timeline-content {
+  flex: 1;
+  background: var(--tl-bg);
+  border-radius: 20px;
+  padding: 2rem;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--tl-border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  position: relative;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.timeline-content:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+  border-color: var(--primary);
+}
+
+/* ==================== الكارد الحالي (VIP) ==================== */
+.timeline-item.current .timeline-content {
+  border: 2px solid var(--tl-nile-1);
+  background: linear-gradient(
+    135deg,
+    var(--tl-bg) 0%,
+    rgba(14, 165, 233, 0.04) 100%
+  );
+  box-shadow: 0 8px 30px rgba(14, 165, 233, 0.18);
+}
+
+[data-theme="dark"] .timeline-item.current .timeline-content {
+  background: linear-gradient(
+    135deg,
+    var(--tl-bg) 0%,
+    rgba(14, 165, 233, 0.08) 100%
+  );
+}
+
+.timeline-item.current .timeline-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--tl-nile-1),
+    var(--tl-nile-2),
+    var(--tl-nile-1)
+  );
+  background-size: 200% 100%;
+  animation: tlGlowSlide 3s linear infinite;
+}
+
+@keyframes tlGlowSlide {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.timeline-item.current .timeline-title {
+  color: var(--tl-nile-1);
+  -webkit-text-fill-color: var(--tl-nile-1);
+}
+
+/* ==================== التاريخ ==================== */
+.timeline-date {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.date-start,
+.date-end {
+  font-weight: 700;
+  padding: 0.4rem 1.2rem;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  background: rgba(46, 159, 84, 0.12);
+  color: var(--primary);
+}
+
+.timeline-item.current .date-start,
+.timeline-item.current .date-end {
+  background: rgba(14, 165, 233, 0.12);
+  color: var(--tl-nile-1);
+}
+
+.date-end.pulse-date {
+  animation: tlDatePulse 2s ease-in-out infinite;
+}
+
+@keyframes tlDatePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(14, 165, 233, 0);
+  }
+}
+
+.timeline-arrow {
+  color: var(--primary);
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+html[dir="rtl"] .timeline-arrow {
+  display: inline-block;
+  transform: rotate(180deg);
+}
+
+/* ==================== العنوان ==================== */
+.timeline-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--tl-text);
+  display: inline-block;
+}
+
+/* ==================== الـ Role ==================== */
+.timeline-role {
+  margin: 0.75rem 0 1rem 0;
+}
+
+.role-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.9rem;
+  background: rgba(46, 159, 84, 0.1);
+  border-radius: 30px;
+}
+
+.timeline-item.current .role-title {
+  color: var(--tl-nile-1);
+  background: rgba(14, 165, 233, 0.1);
+}
+
+/* ==================== الوصف ==================== */
+.timeline-description {
+  color: var(--tl-text-soft);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+/* ==================== الإنجازات ==================== */
+.timeline-achievements {
+  margin: 1.2rem 0;
+  background: rgba(46, 159, 84, 0.05);
+  border-radius: 16px;
+  padding: 1.2rem 1.5rem;
+}
+
+.timeline-item.current .timeline-achievements {
+  background: rgba(14, 165, 233, 0.06);
+}
+
+.achievements-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.timeline-item.current .achievements-title {
+  color: var(--tl-nile-1);
+}
+
+.achievements-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.achievements-list li {
+  font-size: 0.95rem;
+  color: var(--tl-text-soft);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  line-height: 1.6;
+  transition: all 0.2s ease;
+}
+
+.achievements-list li i {
+  color: var(--primary);
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+}
+
+.timeline-item.current .achievements-list li i {
+  color: var(--tl-nile-1);
+}
+
+.achievements-list li:hover {
+  color: var(--tl-text);
+  transform: translateX(3px);
+}
+
+html[dir="rtl"] .achievements-list li:hover {
+  transform: translateX(-3px);
+}
+
+/* ==================== الموقع ==================== */
+.timeline-location {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0.5rem 0;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--tl-border);
+  font-size: 0.9rem;
+  color: var(--tl-text-mute);
+}
+
+.timeline-location i {
+  color: var(--primary);
+}
+
+.timeline-item.current .timeline-location i {
+  color: var(--tl-nile-1);
+}
+
+/* ==================== التاجات ==================== */
+.timeline-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+}
+
+.timeline-tag {
+  background: rgba(46, 159, 84, 0.1);
+  color: var(--primary);
+  padding: 0.4rem 1rem;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.timeline-tag:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(46, 159, 84, 0.3);
+}
+
+/* ==================== البادجات ==================== */
+.current-badge,
+.upcoming-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.3rem 0.9rem;
+  border-radius: 20px;
+  margin-left: 0.5rem;
+  letter-spacing: 0.5px;
+}
+
+.current-badge {
+  background: var(--tl-nile-1);
+  color: white;
+  animation: tlBadgeShine 2s ease-in-out infinite;
+}
+
+@keyframes tlBadgeShine {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(14, 165, 233, 0);
+  }
+}
+
+.upcoming-badge {
+  background: rgba(7, 192, 115, 0.12);
+  color: var(--primary);
+}
+
+html[dir="rtl"] .current-badge,
+html[dir="rtl"] .upcoming-badge {
+  margin-left: 0;
+  margin-right: 0.5rem;
+}
+
+/* ==================== Progress Bar ==================== */
+.timeline-progress {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  color: var(--tl-text-mute);
+}
+
+.progress-bar {
+  width: 240px;
+  height: 6px;
+  background: var(--tl-line-track);
+  border-radius: 4px;
+  margin: 0.6rem auto 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--tl-nile-1), var(--tl-nile-2));
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+/* ==================== Load More ==================== */
+.load-more-container {
+  text-align: center;
+  margin-top: 3rem;
+  padding: 2rem;
+}
+
+.load-more-btn {
+  background: linear-gradient(135deg, var(--tl-nile-1), var(--tl-nile-2));
+  color: white;
+  border: none;
+  padding: 0.9rem 2.2rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+}
+
+.load-more-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(14, 165, 233, 0.45);
+}
+
+.load-more-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ==================== Skeleton ==================== */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: tlSkeleton 1.2s infinite;
+  border-radius: 8px;
+}
+
+[data-theme="dark"] .skeleton {
+  background: linear-gradient(90deg, #2a2a2a 25%, #353535 50%, #2a2a2a 75%);
+  background-size: 200% 100%;
+}
+
+@keyframes tlSkeleton {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  min-width: 65px;
+}
+
+.skeleton-date-start,
+.skeleton-date-end {
+  width: 80px;
+  height: 28px;
+  border-radius: 30px;
+  display: inline-block;
+}
+
+.skeleton-title {
+  border-radius: 8px;
+}
+
+.skeleton-line {
+  border-radius: 4px;
+}
+
+.skeleton-tag {
+  width: 80px;
+  height: 28px;
+  border-radius: 30px;
+  display: inline-block;
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 992px) {
+  .timeline-container {
+    padding: 1.5rem;
+  }
+  .timeline-content {
+    padding: 1.5rem;
+  }
+  .timeline-title {
+    font-size: 1.4rem;
+  }
+  .timeline-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .timeline-section {
+    padding-top: 100px !important;
+  }
+  .timeline-container {
+    padding: 1rem;
+  }
+  .timeline-wrapper {
+    gap: 1.5rem;
+  }
+  .timeline-item {
+    gap: 1rem;
+  }
+  .timeline-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    font-size: 1.1rem;
+  }
+  .timeline-content {
+    padding: 1.2rem;
+  }
+  .timeline-title {
+    font-size: 1.2rem;
+  }
+  .date-start,
+  .date-end {
+    padding: 0.25rem 0.8rem;
+    font-size: 0.75rem;
+  }
+  .timeline-description {
+    font-size: 0.9rem;
+  }
+  .achievements-list li {
+    font-size: 0.85rem;
+  }
+  .timeline-tag {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.8rem;
+  }
+  .timeline-arrow-container {
+    display: none !important;
+  }
+  .load-more-btn {
+    padding: 0.7rem 1.6rem;
+    font-size: 0.9rem;
+  }
+  .progress-bar {
+    width: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .timeline-item {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .timeline-icon {
+    margin-top: 0;
+  }
+  .timeline-content {
+    padding: 1rem;
+  }
+  .timeline-title {
+    font-size: 1.1rem;
+  }
+  .achievements-title {
+    font-size: 0.8rem;
+  }
+  .achievements-list li {
+    font-size: 0.8rem;
+  }
+  .progress-bar {
+    width: 150px;
+  }
+}
+
+/* ==================== Reduced Motion ==================== */
+@media (prefers-reduced-motion: reduce) {
+  .timeline-icon.nile,
+  .current-badge,
+  .date-end.pulse-date,
+  .timeline-item.current .timeline-content::before {
+    animation: none;
+  }
+}

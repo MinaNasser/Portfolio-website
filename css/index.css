@@ -1,0 +1,1036 @@
+/* ============================================================
+   INDEX.CSS — Home page only (advanced edition)
+   ============================================================
+   Sections:
+   1. Hero (background, typing, badges, buttons, social, image)
+   2. Experience badge
+   3. About preview
+   4. Portfolio preview (3D cards + overlay)
+   5. CV Dropdown
+   6. Keyframes
+   7. Responsive
+   8. Reduced motion
+   ============================================================ */
+
+/* ============ 1. HERO ============ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 0 80px;
+  background: var(--bg-gradient);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 1000px;
+  height: 1000px;
+  background: radial-gradient(
+    circle,
+    rgba(46, 159, 84, 0.1) 0%,
+    transparent 70%
+  );
+  top: -500px;
+  right: -500px;
+  border-radius: 50%;
+  z-index: -1;
+  animation: heroGlow 12s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle,
+    rgba(76, 207, 108, 0.12) 0%,
+    transparent 70%
+  );
+  bottom: -200px;
+  left: -200px;
+  border-radius: 50%;
+  z-index: -1;
+  animation: heroGlow 8s ease-in-out infinite reverse;
+  pointer-events: none;
+}
+
+/* شبكة خفيفة */
+.hero .container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(46, 159, 84, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 159, 84, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: radial-gradient(circle at 30% 40%, black 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(
+    circle at 30% 40%,
+    black 20%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero .container {
+  position: relative;
+}
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  position: relative;
+  z-index: 5;
+}
+
+.hero-content {
+  flex: 1;
+}
+
+/* ============ TYPING ============ */
+.typing-container {
+  margin-bottom: 1.5rem;
+}
+
+.typing-text {
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  min-height: 100px;
+  letter-spacing: -0.02em;
+  background: linear-gradient(
+    90deg,
+    var(--primary) 0%,
+    var(--primary-light) 25%,
+    var(--primary) 50%,
+    var(--primary-light) 75%,
+    var(--primary) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 6s linear infinite;
+}
+
+.typing-divider {
+  width: 80px;
+  height: 4px;
+  background: var(--gradient);
+  margin: 1.2rem 0;
+  border-radius: 4px;
+  animation: pulseDivider 2s ease-in-out infinite;
+}
+
+.hero-description {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 1.5rem 0;
+}
+
+/* ============ BADGES ============ */
+.badge-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 1.5rem 0;
+}
+
+.badge {
+  background: rgba(5, 150, 105, 0.1);
+  border: 1px solid var(--border-accent);
+  color: var(--primary);
+  padding: 0.6rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+
+.badge::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.badge:hover::before {
+  left: 100%;
+}
+
+.badge:hover {
+  background: var(--gradient);
+  color: white;
+  border-color: transparent;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(46, 159, 84, 0.3);
+}
+
+[data-theme="dark"] .badge {
+  background: rgba(52, 211, 153, 0.15);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  color: var(--primary-light);
+}
+
+.badge i {
+  margin-right: 0.5rem;
+  font-size: 0.8rem;
+}
+
+/* ============ HERO BUTTONS ============ */
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.6s ease,
+    height 0.6s ease;
+  pointer-events: none;
+}
+
+.btn-primary:hover::before {
+  width: 400px;
+  height: 400px;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: var(--gradient);
+  border-radius: inherit;
+  filter: blur(12px);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.btn-primary:hover::after {
+  opacity: 0.6;
+}
+
+/* ============ SOCIAL ============ */
+.social-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.social-links a {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+  border: 1px solid var(--border-accent);
+  animation: socialBounce 0.6s ease backwards;
+}
+
+.social-links a:nth-child(1) {
+  animation-delay: 0.05s;
+}
+.social-links a:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.social-links a:nth-child(3) {
+  animation-delay: 0.15s;
+}
+.social-links a:nth-child(4) {
+  animation-delay: 0.2s;
+}
+.social-links a:nth-child(5) {
+  animation-delay: 0.25s;
+}
+.social-links a:nth-child(6) {
+  animation-delay: 0.3s;
+}
+.social-links a:nth-child(7) {
+  animation-delay: 0.35s;
+}
+.social-links a:nth-child(8) {
+  animation-delay: 0.4s;
+}
+.social-links a:nth-child(9) {
+  animation-delay: 0.45s;
+}
+
+.social-links a:hover {
+  background: var(--gradient);
+  color: white;
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 10px 25px rgba(46, 159, 84, 0.4);
+  border-color: transparent;
+}
+
+/* ============ HERO IMAGE ============ */
+.hero-image {
+  flex: 1.2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  border-radius: 40px;
+  overflow: hidden;
+  box-shadow:
+    var(--shadow-xl),
+    0 0 0 2px var(--border-accent) inset;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.5s ease;
+  animation: heroImageFloat 6s ease-in-out infinite;
+}
+
+.image-wrapper:hover {
+  box-shadow:
+    0 25px 50px -15px rgba(46, 159, 84, 0.4),
+    0 0 0 3px var(--primary) inset;
+}
+
+.hero-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 40px;
+  transition: transform 0.5s ease;
+}
+
+.image-wrapper:hover img {
+  transform: scale(1.03);
+}
+
+.image-glow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(
+    circle at center,
+    rgba(46, 159, 84, 0.3) 0%,
+    transparent 70%
+  );
+  filter: blur(20px);
+  opacity: 0.5;
+  z-index: -1;
+  animation: glowPulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ============ 2. EXPERIENCE BADGE ============ */
+.experience-badge {
+  position: absolute;
+  bottom: 30px;
+  right: 0;
+  background: var(--gradient);
+  color: white;
+  padding: 1.2rem 1.5rem;
+  border-radius: 30px 0 0 30px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-right: none;
+  z-index: 10;
+  animation: badgeFloat 3s ease-in-out infinite;
+}
+
+[dir="rtl"] .experience-badge {
+  right: auto;
+  left: 0;
+  border-radius: 0 30px 30px 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+  border-left: none;
+}
+
+.experience-badge .years {
+  font-size: 2.5rem;
+  font-weight: 800;
+  display: block;
+  line-height: 1;
+}
+
+.experience-badge .text {
+  font-size: 1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* ============ 3. ABOUT PREVIEW ============ */
+.about-preview {
+  padding: 80px 0;
+  background: var(--bg-secondary);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-preview::before {
+  content: "";
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(
+    circle,
+    rgba(46, 159, 84, 0.06) 0%,
+    transparent 70%
+  );
+  top: -400px;
+  left: -400px;
+  border-radius: 50%;
+  animation: heroGlow 15s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.about-preview .about-description {
+  max-width: 800px;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.about-preview .text-center {
+  margin-top: 2rem;
+}
+
+.about-preview .btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+}
+
+/* ============ 4. PORTFOLIO PREVIEW ============ */
+.portfolio-preview {
+  padding: 80px 0;
+  background: var(--bg-gradient);
+  position: relative;
+  overflow: hidden;
+}
+
+.portfolio-preview::before {
+  content: "";
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(
+    circle,
+    rgba(76, 207, 108, 0.08) 0%,
+    transparent 70%
+  );
+  bottom: -350px;
+  right: -350px;
+  border-radius: 50%;
+  animation: heroGlow 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.portfolio-preview .portfolio-grid {
+  margin-bottom: 3rem;
+  perspective: 1000px;
+}
+
+.portfolio-preview .text-center {
+  margin-top: 2rem;
+  margin-bottom: 0;
+}
+
+.portfolio-preview .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 200px;
+}
+
+/* 3D cards */
+.portfolio-preview .portfolio-item {
+  position: relative;
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.portfolio-preview .portfolio-item:hover {
+  box-shadow: 0 25px 50px -15px rgba(46, 159, 84, 0.35);
+  border-color: var(--primary-light);
+}
+
+/* Spotlight */
+.portfolio-preview .portfolio-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    500px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(46, 159, 84, 0.12),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 1;
+}
+
+.portfolio-preview .portfolio-item:hover::after {
+  opacity: 1;
+}
+
+.portfolio-preview .portfolio-item > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Image */
+.portfolio-preview .portfolio-item .portfolio-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.portfolio-preview .portfolio-item .portfolio-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(46, 159, 84, 0.4) 0%,
+    transparent 50%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.portfolio-preview .portfolio-item:hover .portfolio-image::after {
+  opacity: 1;
+}
+
+/* Overlay icon */
+.portfolio-preview .portfolio-overlay {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--gradient);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.8);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 3;
+  box-shadow: var(--shadow-md);
+}
+
+[dir="rtl"] .portfolio-preview .portfolio-overlay {
+  right: auto;
+  left: 1rem;
+}
+
+.portfolio-preview .portfolio-item:hover .portfolio-overlay {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.portfolio-preview .project-link i {
+  transition: transform 0.3s ease;
+}
+
+.portfolio-preview .project-link:hover i {
+  transform: translateX(5px);
+}
+
+[dir="rtl"] .portfolio-preview .project-link:hover i {
+  transform: translateX(-5px) rotate(180deg);
+}
+
+/* ============ 5. CV DROPDOWN ============ */
+.dropdown-container {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-btn {
+  background: var(--gradient);
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: var(--shadow-primary);
+}
+
+.dropdown-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-primary-hover);
+}
+
+.dropdown-btn i:last-child {
+  font-size: 0.8rem;
+  transition: transform 0.3s ease;
+}
+
+.dropdown-container.active .dropdown-btn i:last-child {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 300px;
+  background: var(--bg-card, #ffffff);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease,
+    transform 0.25s ease;
+  z-index: var(--z-dropdown);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dropdown-container.active .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  color: var(--text-primary);
+  transition:
+    background 0.2s ease,
+    padding 0.2s ease;
+  border-bottom: 1px solid var(--border-color);
+  position: relative;
+}
+
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.dropdown-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: var(--gradient);
+  transform: scaleY(0);
+  transition: transform 0.2s ease;
+}
+
+.dropdown-item:hover::before {
+  transform: scaleY(1);
+}
+
+[dir="rtl"] .dropdown-item::before {
+  left: auto;
+  right: 0;
+}
+
+.dropdown-item:hover {
+  background: rgba(46, 159, 84, 0.1);
+  color: var(--primary);
+  padding-left: 1.35rem;
+}
+
+.dropdown-item i:first-child {
+  width: 20px;
+  color: var(--primary);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.dropdown-item i:last-child {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  opacity: 0.6;
+  margin-left: auto;
+  transition:
+    opacity 0.2s ease,
+    color 0.2s ease;
+}
+
+.dropdown-item:hover i:last-child {
+  opacity: 1;
+  color: var(--primary);
+}
+
+.dropdown-item span {
+  flex: 1;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+[dir="rtl"] .dropdown-menu {
+  left: auto;
+  right: 0;
+}
+
+[dir="rtl"] .dropdown-item:hover {
+  padding-left: 1.1rem;
+  padding-right: 1.35rem;
+}
+
+[dir="rtl"] .dropdown-item i:last-child {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[data-theme="dark"] .dropdown-menu {
+  background: var(--bg-card);
+  border-color: rgba(76, 207, 108, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .dropdown-item {
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .dropdown-item:hover {
+  background: rgba(76, 207, 108, 0.15);
+}
+
+/* ============ 6. KEYFRAMES ============ */
+@keyframes heroGlow {
+  0%,
+  100% {
+    transform: scale(1) translate(0, 0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.15) translate(-30px, 30px);
+    opacity: 1;
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes pulseDivider {
+  0%,
+  100% {
+    opacity: 0.5;
+    width: 70px;
+  }
+  50% {
+    opacity: 1;
+    width: 100px;
+  }
+}
+
+@keyframes badgeFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes heroImageFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes socialBounce {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============ 7. RESPONSIVE ============ */
+@media (max-width: 992px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons,
+  .badge-container,
+  .social-links {
+    justify-content: center;
+  }
+
+  .image-wrapper {
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .typing-text {
+    font-size: 2.5rem;
+    min-height: 80px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .experience-badge {
+    padding: 1rem 1.2rem;
+  }
+
+  .experience-badge .years {
+    font-size: 2rem;
+  }
+
+  .experience-badge .text {
+    font-size: 0.9rem;
+  }
+
+  /* شيل 3D على الموبايل */
+  .portfolio-preview .portfolio-item:hover {
+    transform: translateY(-5px);
+  }
+
+  .portfolio-preview .portfolio-item::after {
+    display: none;
+  }
+
+  .dropdown-menu {
+    position: fixed;
+    top: auto;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    width: 90%;
+    max-width: 320px;
+    z-index: var(--z-modal);
+  }
+
+  .dropdown-container.active .dropdown-menu {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  [dir="rtl"] .dropdown-menu {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%) translateY(-10px);
+  }
+
+  [dir="rtl"] .dropdown-container.active .dropdown-menu {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@media (max-width: 576px) {
+  .hero {
+    padding: 120px 0 60px;
+  }
+
+  .typing-text {
+    font-size: 2rem;
+    min-height: 60px;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+  }
+
+  .badge {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .experience-badge {
+    padding: 0.8rem 1rem;
+    bottom: 20px;
+  }
+
+  [dir="rtl"] .experience-badge {
+    right: auto;
+    left: 10px;
+  }
+
+  .experience-badge .years {
+    font-size: 1.6rem;
+  }
+
+  .experience-badge .text {
+    font-size: 0.8rem;
+  }
+
+  .image-wrapper {
+    max-width: 300px;
+  }
+
+  .social-links {
+    gap: 0.8rem;
+  }
+
+  .social-links a {
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+  }
+
+  .theme-toggle,
+  .scroll-top,
+  .go-bottom {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    right: 15px;
+  }
+
+  .theme-toggle {
+    bottom: 120px;
+  }
+
+  .go-bottom {
+    bottom: 70px;
+  }
+
+  .scroll-top {
+    bottom: 20px;
+  }
+
+  [dir="rtl"] .theme-toggle,
+  [dir="rtl"] .scroll-top,
+  [dir="rtl"] .go-bottom {
+    left: 15px;
+  }
+}
+
+/* ============ 8. REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero::after,
+  .typing-text,
+  .experience-badge,
+  .image-wrapper,
+  .image-glow,
+  .social-links a,
+  .about-preview::before,
+  .portfolio-preview::before {
+    animation: none !important;
+  }
+
+  .portfolio-preview .portfolio-item {
+    transition: none !important;
+  }
+
+  .portfolio-preview .portfolio-item:hover {
+    transform: none;
+  }
+}
