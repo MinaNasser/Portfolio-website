@@ -114,7 +114,6 @@ function animateStats() {
         stat.textContent = target + "+";
       }
     }
-
     requestAnimationFrame(tick);
   });
 }
