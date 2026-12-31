@@ -117,7 +117,6 @@ function animateStats() {
     requestAnimationFrame(tick);
   });
 }
-// ==================== EXPORTS ====================
 window.aboutFunctions = {
   initStatsAnimation,
   animateStats,
